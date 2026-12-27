@@ -7,9 +7,9 @@ namespace My_Calculator
     {
         string entry = "0";
         bool startNew = true;
-        decimal total;       // نتیجه تا اینجا
-        string op = "";      // عملگر انتخاب‌شده
-        bool hasOperand;     // آیا عدد دوم وارد شده؟
+        decimal total;        
+        string op = "";     
+        bool hasOperand;        
 
         public Form1()
         {
