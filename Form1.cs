@@ -23,14 +23,14 @@ namespace My_Calculator
         }
         void RoundCorners(Button button, int radius)
         {
-            int d = radius * 2;   // قطر دایره‌ی گوشه
+            int d = radius * 2;   
             if (button.Width < d || button.Height < d) return;
 
             using var path = new GraphicsPath();
-            path.AddArc(0, 0, d, d, 180, 90);                                  // بالا چپ
-            path.AddArc(button.Width - d, 0, d, d, 270, 90);                   // بالا راست
-            path.AddArc(button.Width - d, button.Height - d, d, d, 0, 90);     // پایین راست
-            path.AddArc(0, button.Height - d, d, d, 90, 90);                   // پایین چپ
+            path.AddArc(0, 0, d, d, 180, 90);                                 
+            path.AddArc(button.Width - d, 0, d, d, 270, 90);                  
+            path.AddArc(button.Width - d, button.Height - d, d, d, 0, 90); 
+            path.AddArc(0, button.Height - d, d, d, 90, 90);                   
             path.CloseFigure();
 
             button.Region = new Region(path);
@@ -44,7 +44,7 @@ namespace My_Calculator
         {
             string key = ((Button)sender!).Text;
 
-            // اگر قبلاً خطا رخ داده، از اول شروع کن
+        
             if (lblDisplay.Text == "Error") Reset();
 
             try
@@ -141,7 +141,7 @@ namespace My_Calculator
             return a / b;
         }
 
-        // همیشه «.» را علامت اعشار در نظر می‌گیرد، حتی اگر ویندوز فارسی باشد
+        
         decimal ToNumber(string text) => decimal.Parse(text, CultureInfo.InvariantCulture);
 
         string ToText(decimal value) =>
