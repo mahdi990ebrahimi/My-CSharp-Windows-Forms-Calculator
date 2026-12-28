@@ -4,17 +4,18 @@ namespace calculator_test
 {
     public partial class Form1 : Form
     {
-        string entry = "0";    // عدد روی صفحه
-        string op = "";        // عملگر
-        decimal total;         // عدد اول
-        bool startNew = true;  // شروع عدد جدید؟
+        string entry = "0";
+        string op = "";
+        decimal total;
+        bool startNew = true;  // True when the next digit starts a new number
 
         public Form1()
         {
             InitializeComponent();
-            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture; // اعشار با نقطه
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture; // Use "." as the decimal point
         }
 
+        // One event handler for all buttons
         private void Button_Click(object? sender, EventArgs e)
         {
             string key = ((Button)sender!).Text;
@@ -24,8 +25,11 @@ namespace calculator_test
             {
                 switch (key)
                 {
-                    case "+": case "−": case "×": case "÷":
-                        if (op != "" && !startNew) Calculate();
+                    case "+":
+                    case "−":
+                    case "×":
+                    case "÷":
+                        if (op != "" && !startNew) Calculate();   // Supports chains like 2 + 3 + 4
                         total = decimal.Parse(entry);
                         op = key;
                         lblHistory.Text = entry + " " + op;
@@ -37,7 +41,7 @@ namespace calculator_test
                     case "CE": entry = "0"; startNew = false; break;
 
                     case "⌫":
-                        if (!startNew) entry = entry[..^1];
+                        if (!startNew) entry = entry[..^1];       // Remove the last character
                         if (entry == "" || entry == "-") entry = "0";
                         break;
 
@@ -49,7 +53,7 @@ namespace calculator_test
                     default: InputDigit(key); break;
                 }
             }
-            catch   // تقسیم بر صفر یا عدد خیلی بزرگ
+            catch   // Division by zero or a number that is too large
             {
                 Reset();
                 entry = "Error";
@@ -69,12 +73,13 @@ namespace calculator_test
 
             if (key == ".")
             {
-                if (!entry.Contains('.')) entry += ".";
+                if (!entry.Contains('.')) entry += ".";   // Only one decimal point
             }
             else if (entry == "0") entry = key;
             else if (entry.Length < 16) entry += key;
         }
 
+        // Performs the selected operation
         void Calculate()
         {
             if (op == "") return;
@@ -101,6 +106,11 @@ namespace calculator_test
             total = 0;
             startNew = true;
             lblHistory.Text = "";
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
